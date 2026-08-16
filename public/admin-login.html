@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Admin Login</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="admin-login">
+      <div class="login-card">
+        <div class="login-logo">NS</div>
+
+        <p class="login-label">ADMINISTRATION</p>
+
+        <h1>Welcome Back</h1>
+
+        <p class="login-description">
+          Sign in to access the Nigerian Student Cost of Living Survey
+          dashboard.
+        </p>
+
+        <form id="adminLoginForm">
+          <div class="login-field">
+            <label for="username"> Username </label>
+
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Enter username"
+              required
+            />
+          </div>
+
+          <div class="login-field">
+            <label for="password"> Password </label>
+
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter password"
+              required
+            />
+          </div>
+
+          <p id="loginError" class="login-error"></p>
+
+          <button type="submit" class="login-button">Sign In</button>
+        </form>
+
+        <a href="/" class="back-home"> ← Back to Survey </a>
+      </div>
+    </main>
+
+    <script>
+      document
+        .getElementById('adminLoginForm')
+        .addEventListener('submit', async function (event) {
+          event.preventDefault()
+
+          const username = document.getElementById('username').value
+
+          const password = document.getElementById('password').value
+
+          const response = await fetch('/api/admin/login', {
+            method: 'POST',
+
+            headers: {
+              'Content-Type': 'application/json',
+            },
+
+            body: JSON.stringify({
+              username,
+              password,
+            }),
+          })
+
+          const result = await response.json()
+
+          if (response.ok) {
+            window.location.href = '/admin.html'
+          } else {
+            document.getElementById('loginError').textContent = result.message
+          }
+        })
+    </script>
+  </body>
+</html>

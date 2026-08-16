@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Admin Dashboard | Nigerian Student Cost of Living Survey</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body class="admin-body">
+    <!-- ==========================================
+         SIDEBAR
+    =========================================== -->
+
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <div class="brand-mark">NS</div>
+
+        <div>
+          <strong>Student Survey</strong>
+          <span>Research Admin</span>
+        </div>
+      </div>
+
+      <nav class="admin-nav">
+        <a href="#overview" class="nav-item active">
+          <span>⌂</span>
+          Overview
+        </a>
+
+        <a href="#analytics" class="nav-item">
+          <span>◈</span>
+          Analytics
+        </a>
+
+        <a href="#responses" class="nav-item">
+          <span>☷</span>
+          Responses
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="research-note">
+          <span>2026 Research</span>
+
+          <p>Nigerian Student Cost of Living Survey</p>
+        </div>
+
+        <button class="sidebar-logout" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main class="admin-main">
+      <!-- TOP BAR -->
+
+      <header class="admin-topbar">
+        <div>
+          <p class="eyebrow">RESEARCH ANALYTICS</p>
+
+          <h1>Dashboard</h1>
+
+          <p class="admin-subtitle">
+            Understand the financial realities of students across Nigeria.
+          </p>
+        </div>
+
+        <div class="admin-status">
+          <span class="status-dot"></span>
+
+          <span> System Online </span>
+        </div>
+      </header>
+
+      <!-- ==========================================
+           OVERVIEW
+      =========================================== -->
+
+      <section id="overview">
+        <div class="section-heading">
+          <div>
+            <h2>Overview</h2>
+
+            <p>Current survey participation</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <!-- TOTAL -->
+
+          <div class="stat-card featured">
+            <div class="stat-top">
+              <span class="stat-label"> TOTAL RESPONSES </span>
+
+              <span class="stat-icon"> ◉ </span>
+            </div>
+
+            <strong id="totalResponses" class="stat-value"> 0 </strong>
+
+            <span class="stat-description"> Students surveyed </span>
+          </div>
+
+          <!-- MALE -->
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label"> MALE STUDENTS </span>
+
+              <span class="stat-icon light"> M </span>
+            </div>
+
+            <strong id="maleCount" class="stat-value"> 0 </strong>
+
+            <span class="stat-description"> Male respondents </span>
+          </div>
+
+          <!-- FEMALE -->
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label"> FEMALE STUDENTS </span>
+
+              <span class="stat-icon light"> F </span>
+            </div>
+
+            <strong id="femaleCount" class="stat-value"> 0 </strong>
+
+            <span class="stat-description"> Female respondents </span>
+          </div>
+
+          <!-- LEVEL -->
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label"> LEADING LEVEL </span>
+
+              <span class="stat-icon light"> L </span>
+            </div>
+
+            <strong id="topLevel" class="stat-value level-value"> - </strong>
+
+            <span class="stat-description"> Most represented level </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           ANALYTICS
+      =========================================== -->
+
+      <section id="analytics" class="analytics-section">
+        <div class="section-heading">
+          <div>
+            <h2>Survey Analytics</h2>
+
+            <p>Visual summary of collected responses</p>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <!-- GENDER -->
+
+          <div class="dashboard-card">
+            <div class="card-heading">
+              <div>
+                <h3>Gender Distribution</h3>
+
+                <p>Respondents by gender</p>
+              </div>
+            </div>
+
+            <div class="chart-container small">
+              <canvas id="genderChart"></canvas>
+            </div>
+          </div>
+
+          <!-- LEVEL -->
+
+          <div class="dashboard-card">
+            <div class="card-heading">
+              <div>
+                <h3>Level Distribution</h3>
+
+                <p>Respondents by academic level</p>
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <canvas id="levelChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- FINANCIAL PRESSURE -->
+
+        <div class="dashboard-card pressure-card">
+          <div class="card-heading">
+            <div>
+              <h3>Greatest Financial Pressure</h3>
+
+              <p>What costs students the most</p>
+            </div>
+
+            <span class="gold-badge"> KEY FINDING </span>
+          </div>
+
+          <div class="pressure-chart">
+            <canvas id="pressureChart"></canvas>
+          </div>
+        </div>
+
+        <!-- PRESSURE SUMMARY -->
+
+        <div class="dashboard-card">
+          <div class="card-heading">
+            <div>
+              <h3>Financial Pressure Summary</h3>
+
+              <p>Number of students affected by each expense</p>
+            </div>
+          </div>
+
+          <div id="pressureList" class="pressure-list"></div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           RECENT RESPONSES
+      =========================================== -->
+
+      <section id="responses" class="responses-section">
+        <div class="section-heading">
+          <div>
+            <h2>Survey Data</h2>
+
+            <p>View and export all collected student responses</p>
+          </div>
+
+          <div class="export-actions">
+            <button class="export-button csv-button" onclick="exportCSV()">
+              ↓ Export CSV
+            </button>
+
+            <button class="export-button excel-button" onclick="exportExcel()">
+              ↓ Export Excel
+            </button>
+          </div>
+        </div>
+
+        <div class="dashboard-card table-card">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Institution</th>
+
+                  <th>Gender</th>
+
+                  <th>Level</th>
+
+                  <th>Financial Pressure</th>
+                </tr>
+              </thead>
+
+              <tbody id="responseTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+
+      <footer class="admin-footer">
+        <span> Nigerian Student Cost of Living Survey </span>
+
+        <span> Research Dashboard • 2026 </span>
+      </footer>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
